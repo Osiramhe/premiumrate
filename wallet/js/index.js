@@ -17,6 +17,11 @@ $(document).ready(function(){
     });
 })
 
+// Text placed inside HTML strings must be escaped first
+function escapeHtml(value) {
+    return $('<div>').text(value).html().replace(/"/g, '&quot;');
+}
+
 function create_custom_dropdowns() {
     $('#cryptoSelect').each(function (i, select) {
         if (!$(this).next().hasClass('dropdown-select')) {
@@ -27,7 +32,7 @@ function create_custom_dropdowns() {
             dropdown.find('.current').html(selected.data('display-text') || selected.text());
             options.each(function (j, o) {
                 var display = $(o).data('display-text') || '';
-                dropdown.find('ul').append('<li class="option ' + ($(o).is(':selected') ? 'selected' : '') + '" data-value="' + $(o).val() + '" data-display-text="' + display + '"><img src="./../img/coins/'+$(o).text()+'.png" width="20px" height="20px" />' + $(o).text() + '</li>');
+                dropdown.find('ul').append('<li class="option ' + ($(o).is(':selected') ? 'selected' : '') + '" data-value="' + escapeHtml($(o).val()) + '" data-display-text="' + escapeHtml(display) + '"><img src="./../img/coins/'+escapeHtml($(o).text())+'.png" width="20px" height="20px" />' + escapeHtml($(o).text()) + '</li>');
             });
         }
     });
@@ -45,7 +50,7 @@ function create_custom_dropdowns2() {
             dropdown.find('.current').html(selected.data('display-text') || selected.text());
             options.each(function (j, o) {
                 var display = $(o).data('display-text') || '';
-                dropdown.find('ul').append('<li class="option ' + ($(o).is(':selected') ? 'selected' : '') + '" data-value="' + $(o).val() + '" data-display-text="' + display + '"><img src="./../img/coins/'+$(o).text()+'.png" width="20px" height="20px" />' + $(o).text() + '</li>');
+                dropdown.find('ul').append('<li class="option ' + ($(o).is(':selected') ? 'selected' : '') + '" data-value="' + escapeHtml($(o).val()) + '" data-display-text="' + escapeHtml(display) + '"><img src="./../img/coins/'+escapeHtml($(o).text())+'.png" width="20px" height="20px" />' + escapeHtml($(o).text()) + '</li>');
             });
         }
     });

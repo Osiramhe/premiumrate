@@ -107,7 +107,7 @@ require"../db-conn.php";
                                                 // output data of each row
                                                 while($row = $result->fetch_assoc()) {
                                                     echo '
-                                                      <option value="'. $row["name"].'">'. $row["name"].'</option>
+                                                      <option value="'. htmlspecialchars($row["name"], ENT_QUOTES, "UTF-8").'">'. htmlspecialchars($row["name"], ENT_QUOTES, "UTF-8").'</option>
                                                     ';
 
                                                 }
@@ -159,7 +159,7 @@ require"../db-conn.php";
                                                 // output data of each row
                                                 while($row = $result->fetch_assoc()) {
                                                     echo '
-                                                      <option value="'. $row["name"].'">'. $row["name"].'</option>
+                                                      <option value="'. htmlspecialchars($row["name"], ENT_QUOTES, "UTF-8").'">'. htmlspecialchars($row["name"], ENT_QUOTES, "UTF-8").'</option>
                                                     ';
 
                                                 }
@@ -586,7 +586,7 @@ require"../db-conn.php";
 
     </body>
 
-    <script src="../js/jquery-3.3.1.slim.min.js"></script>
+    <script src="../js/jquery-3.7.1.slim.min.js"></script>
     <script src="../js/jquery.min.js"></script>
     <script src="./js/index.js"></script>
     <script src="../js/index.js"></script>
@@ -736,7 +736,7 @@ $('.send_input').on( "keyup", function( event ) {
         let sendPrice;
         let getPrice;
         var coin = $('#cryptoSelect option:selected').val();
-        $("#sendCrypto").html(coin);
+        $("#sendCrypto").text(coin);
         $.ajax({
             url: "getPrice.php",
             method:"POST",
@@ -749,20 +749,20 @@ $('.send_input').on( "keyup", function( event ) {
         
         // Getting get price and coin
         var getCoin = $('#cryptoGet option:selected').val();
-        $("#getCrypto").html(getCoin.toLocaleString());
+        $("#getCrypto").text(getCoin.toLocaleString());
         $.ajax({
             url: "getPrice.php",
             method:"POST",
             data:{coin:getCoin},
             success: function(data){
                 getPrice = sendPrice / data;
-                $("#getAmount").html(getPrice.toLocaleString());
+                $("#getAmount").text(getPrice.toLocaleString());
             }
         });
 
         $("#cryptoSelect").change(function(){
             var coin = $('#cryptoSelect option:selected').val();
-            $("#sendCrypto").html(coin);
+            $("#sendCrypto").text(coin);
             $.ajax({
                 url: "getPrice.php",
                 method:"POST",
@@ -772,14 +772,14 @@ $('.send_input').on( "keyup", function( event ) {
                     $("#sendAmount").html("1");
                     // Getting get price and coin
                     var getCoin = $('#cryptoGet option:selected').val();
-                    $("#getCrypto").html(getCoin.toLocaleString());
+                    $("#getCrypto").text(getCoin.toLocaleString());
                     $.ajax({
                         url: "getPrice.php",
                         method:"POST",
                         data:{coin:getCoin},
                         success: function(data){
                             getPrice = sendPrice / data;
-                            $("#getAmount").html(getPrice.toLocaleString());
+                            $("#getAmount").text(getPrice.toLocaleString());
                         }
                     });
                 }
@@ -788,7 +788,7 @@ $('.send_input').on( "keyup", function( event ) {
 
         $("#cryptoGet").change(function(){
             var coin = $('#cryptoGet option:selected').val();
-            $("#getCrypto").html(coin);
+            $("#getCrypto").text(coin);
             $.ajax({
                 url: "getPrice.php",
                 method:"POST",
@@ -797,7 +797,7 @@ $('.send_input').on( "keyup", function( event ) {
                     getPrice = data;
                     // $("#getAmount").html(data);
                     var sendCoin = $('#cryptoSelect option:selected').val();
-                    $("#sendCrypto").html(sendCoin.toLocaleString());
+                    $("#sendCrypto").text(sendCoin.toLocaleString());
                     $.ajax({
                         url: "getPrice.php",
                         method:"POST",
@@ -805,7 +805,7 @@ $('.send_input').on( "keyup", function( event ) {
                         success: function(data){
                             sendPrice = data;
                             getPrice = sendPrice / getPrice;
-                            $("#getAmount").html(getPrice.toLocaleString());
+                            $("#getAmount").text(getPrice.toLocaleString());
                         }
                     });
                 }
